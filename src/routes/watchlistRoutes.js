@@ -5,12 +5,14 @@ const {
   removeFromWatchlist,
 } = require("../controllers/watchlistController");
 const authMiddleware = require("../middleware/authMiddleware");
+const { addToWatchListSchema } = require("../validators/watchlistValidators");
+const { validateRequest } = require("../middleware/validateRequest");
 
 const router = express.Router();
 
 router.use(authMiddleware);
 
-router.post("/", addToWatchList);
+router.post("/", validateRequest(addToWatchListSchema), addToWatchList);
 
 // {{baseUrl}}/watchlist/:id
 router.put("/:id", updateWatchlistItem);

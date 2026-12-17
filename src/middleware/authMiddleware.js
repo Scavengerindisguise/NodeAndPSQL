@@ -17,11 +17,11 @@ const authMiddleware = async (req, res, next) => {
   try {
     // Verify token and extract user Id
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log(decoded);
+
     const user = await prisma.user.findUnique({
       where: { id: decoded.id },
     });
-    console.log(user);
+
     if (!user) {
       return res.status(401).json({ error: "User no longer exists" });
     }
